@@ -43,15 +43,11 @@ func main() {
 		s.ControlURL = *tailscaleControlServer
 		defer s.Close()
 		ln, err := s.Listen("tcp", *listenAdress)
-
 		if err != nil {
 			panic(err)
 		}
 		defer ln.Close()
 		http.Serve(ln, httpProxyHandler)
 
-		if err != nil {
-			panic(err)
-		}
 	}
 }
